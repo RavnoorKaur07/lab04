@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Geometry</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+    body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #faf3ff, #fdfcff, #f2fbff);
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Main Container */
+    #main-container {
+        width: 75%;
+        background-color: #ffffff;
+        margin: 30px auto;
+        padding: 30px;
+        box-sizing: border-box;
+        border-radius: 20px;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.08);
+        border-top: 8px solid #f7c8e0; /* pastel pink */
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 40px;
+        font-weight: 700;
+        color: #b088f9; /* pastel lavender */
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 17px;
+        color: #666;
+        text-align: center;
+    }
+
+    /* Navigation */
+    ul {
+        width: 250px;
+        margin: 20px auto;
+        padding-left: 0;
+    }
+
+    ul li {
+        list-style: none;
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    ul li a {
+        text-decoration: none;
+        color: #7ebfe8; /* pastel sky blue */
+        font-size: 19px;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    ul li a:hover {
+        color: #e69ac7;  /* pastel pinkish purple */
+        text-shadow: 0px 0px 6px #ffe4f2;
+    }
+
+    /* Section Boxes */
+    section {
+        width: 70%;
+        background: #ffffff;
+        border-radius: 18px;
+        margin: 35px auto;
+        padding: 25px;
+
+        /* gradient pastel border */
+        border-left: 8px solid #ffd6e8;  /* soft pink */
+        border-right: 8px solid #c3f0ca; /* pastel mint */
+
+        box-shadow: 0px 6px 20px rgba(0,0,0,0.09);
+        transition: 0.25s;
+    }
+
+    section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    }
+
+    section h2 {
+        color: #99a8f7; /* pastel lavender blue */
+        margin-bottom: 15px;
+        font-size: 28px;
+        border-bottom: 2px solid #f0eaff;
+        padding-bottom: 5px;
+    }
+
+    label {
+        font-weight: bold;
+        color: #444;
+    }
+
+    input[type="text"] {
+        width: 96%;
+        padding: 10px;
+        margin-top: 6px;
+        margin-bottom: 14px;
+        border: 1px solid #e8e8e8;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: 0.2s;
+        background: #fdfaff; /* soft white lavender */
+    }
+
+    input[type="text"]:focus {
+        border-color: #f7c8e0;
+        box-shadow: 0 0 8px rgba(247, 200, 224, 0.5);
+        background: #ffffff;
+    }
+
+    button {
+        background: linear-gradient(135deg, #ffd6e8, #c6d7ff, #c3f0ca);
+        color: #333;
+        border: none;
+        padding: 10px 22px;
+        font-size: 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.25s;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+        font-weight: bold;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0px 6px 16px rgba(0,0,0,0.2);
+        filter: brightness(1.07);
+    }
+
+    .go {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .go a {
+        text-decoration: none;
+        color: #b088f9; /* lavender */
+        font-weight: bold;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .go a:hover {
+        color: #e69ac7;
+        text-shadow: 0px 0px 6px #ffd9ef;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div id="main-container">
+
+    <h1 id="top">Basic Geometry</h1>
+
+    <p>In this section, we are going to find the Area of some two-dimension shapes</p>
+    <p>You can click on any shape below:</p>
+
+    <ul>
+        <li><a href="#circle">Circle</a></li>
+        <li><a href="#triangle">Triangle</a></li>
+        <li><a href="#square">Square</a></li>
+        <li><a href="#rectangle">Rectangle</a></li>
+    </ul>
+
+    <!-- ==================== CIRCLE SECTION ==================== -->
+    <section id="circle">
+        <h2>Circle Area</h2>
+
+        <div>
+            <label for="radius">Enter the value of the circle's radius:</label>
+            <input type="text" id="radius">
+        </div>
+
+        <div>
+            <label for="circle-area">Result:</label>
+            <input type="text" id="circle-area" readonly>
+        </div>
+
+        <button onclick="getCircleArea()">Calculate</button>
+        <hr>
+
+        <div class="go">
+            <a href="#top">Go to Top</a>
+        </div>
+    </section>
+
+    <!-- ==================== TRIANGLE SECTION ==================== -->
+    <section id="triangle">
+        <h2>Triangle Area</h2>
+
+        <div>
+            <label for="triangle-base">Enter the triangle's base:</label>
+            <input type="text" id="triangle-base">
+        </div>
+
+        <div>
+            <label for="triangle-height">Enter the triangle's height:</label>
+            <input type="text" id="triangle-height">
+        </div>
+
+        <div>
+            <label for="triangle-area">Result:</label>
+            <input type="text" id="triangle-area" readonly>
+        </div>
+
+        <button onclick="getTriangleArea()">Calculate</button>
+        <hr>
+
+        <div class="go">
+            <a href="#top">Go to Top</a>
+        </div>
+    </section>
+
+    <!-- ==================== SQUARE SECTION ==================== -->
+    <section id="square">
+        <h2>Square Area</h2>
+
+        <div>
+            <label for="square-side">Enter the value of one side:</label>
+            <input type="text" id="square-side">
+        </div>
+
+        <div>
+            <label for="square-area">Result:</label>
+            <input type="text" id="square-area" readonly>
+        </div>
+
+        <button onclick="getSquareArea()">Calculate</button>
+        <hr>
+
+        <div class="go">
+            <a href="#top">Go to Top</a>
+        </div>
+    </section>
+
+    <!-- ==================== RECTANGLE SECTION ==================== -->
+    <section id="rectangle">
+        <h2>Rectangle Area</h2>
+
+        <div>
+            <label for="rect-width">Enter the rectangle's width:</label>
+            <input type="text" id="rect-width">
+        </div>
+
+        <div>
+            <label for="rect-height">Enter the rectangle's height:</label>
+            <input type="text" id="rect-height">
+        </div>
+
+        <div>
+            <label for="rectangle-area">Result:</label>
+            <input type="text" id="rectangle-area" readonly>
+        </div>
+
+        <button onclick="getRectangleArea()">Calculate</button>
+        <hr>
+
+        <div class="go">
+            <a href="#top">Go to Top</a>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================== INTERNAL JAVASCRIPT ==================== -->
+<script>
+
+    function getCircleArea() {
+        let r = document.getElementById("radius").value.trim();
+        r = parseFloat(r);
+
+        if (isNaN(r)) {
+            alert("Please enter a valid radius");
+            return;
+        }
+
+        let area = Math.PI * r * r;
+        document.getElementById("circle-area").value = area.toFixed(2);
+    }
+
+
+    function getTriangleArea() {
+        let b = document.getElementById("triangle-base").value.trim();
+        let h = document.getElementById("triangle-height").value.trim();
+
+        b = parseFloat(b);
+        h = parseFloat(h);
+
+        if (isNaN(b) || isNaN(h)) {
+            alert("Please enter valid numbers");
+            return;
+        }
+
+        let area = 0.5 * b * h;
+        document.getElementById("triangle-area").value = area.toFixed(2);
+    }
+
+
+    function getSquareArea() {
+        let s = document.getElementById("square-side").value.trim();
+        s = parseFloat(s);
+
+        if (isNaN(s)) {
+            alert("Please enter a valid side length");
+            return;
+        }
+
+        let area = s * s;
+        document.getElementById("square-area").value = area.toFixed(2);
+    }
+
+
+    function getRectangleArea() {
+        let w = document.getElementById("rect-width").value.trim();
+        let h = document.getElementById("rect-height").value.trim();
+
+        w = parseFloat(w);
+        h = parseFloat(h);
+
+        if (isNaN(w) || isNaN(h)) {
+            alert("Please enter valid width and height");
+            return;
+        }
+
+        let area = w * h;
+        document.getElementById("rectangle-area").value = area.toFixed(2);
+    }
+
+</script>
+
+</body>
+</html>
